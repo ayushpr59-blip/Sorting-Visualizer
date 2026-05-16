@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sorting Visualizer | Ayush Prajapati</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div>
+      <h1>🔢 Sorting Visualizer</h1>
+      <p>Interactive visualization of sorting algorithms with performance analysis</p>
+    </div>
+    <div class="header-meta">
+      <span>Ayush Prajapati · 23BCON1729</span>
+      <span>JECRC University, Jaipur</span>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- ===== CONTROL PANEL ===== -->
+  <section class="control-panel card">
+    <div class="controls-row">
+
+      <div class="ctrl-group">
+        <label>Algorithm</label>
+        <select id="algoSelect">
+          <option value="all">▶ All 6 Simultaneously</option>
+          <option value="bubble">Bubble Sort</option>
+          <option value="selection">Selection Sort</option>
+          <option value="insertion">Insertion Sort</option>
+          <option value="merge">Merge Sort</option>
+          <option value="quick">Quick Sort</option>
+          <option value="heap">Heap Sort</option>
+        </select>
+      </div>
+
+      <div class="ctrl-group">
+        <label>Input Distribution</label>
+        <select id="distSelect">
+          <option value="random">Random</option>
+          <option value="nearly">Nearly Sorted</option>
+          <option value="reversed">Reversed</option>
+          <option value="duplicates">Many Duplicates</option>
+        </select>
+      </div>
+
+      <div class="ctrl-group">
+        <label>Array Size: <span id="sizeVal">50</span></label>
+        <input type="range" id="sizeSlider" min="10" max="100" value="50" step="5"/>
+      </div>
+
+      <div class="ctrl-group">
+        <label>Speed: <span id="speedVal">Medium</span></label>
+        <input type="range" id="speedSlider" min="1" max="5" value="3" step="1"/>
+      </div>
+
+    </div>
+
+    <div class="btn-row">
+      <button id="genBtn">🔀 Generate Array</button>
+      <button id="startBtn" class="primary">▶ Start Sorting</button>
+      <button id="pauseBtn" disabled>⏸ Pause</button>
+      <button id="resetBtn" disabled>↺ Reset</button>
+    </div>
+  </section>
+
+  <!-- ===== VISUALIZER AREA ===== -->
+  <section id="vizSection">
+    <!-- filled by JS -->
+  </section>
+
+  <!-- ===== PERFORMANCE METRICS ===== -->
+  <section class="card metrics-section">
+    <h2>📊 Performance Metrics</h2>
+    <div class="metrics-grid" id="metricsGrid">
+      <!-- filled by JS -->
+    </div>
+  </section>
+
+  <!-- ===== COMPLEXITY REFERENCE ===== -->
+  <section class="card complexity-section">
+    <h2>📖 Complexity Reference</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Algorithm</th>
+            <th>Best Case</th>
+            <th>Average Case</th>
+            <th>Worst Case</th>
+            <th>Space</th>
+            <th>Stable</th>
+            <th>In-Place</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Bubble Sort</td><td class="good">O(n)</td><td class="bad">O(n²)</td><td class="bad">O(n²)</td><td class="good">O(1)</td><td>✅ Yes</td><td>✅ Yes</td></tr>
+          <tr><td>Selection Sort</td><td class="bad">O(n²)</td><td class="bad">O(n²)</td><td class="bad">O(n²)</td><td class="good">O(1)</td><td>❌ No</td><td>✅ Yes</td></tr>
+          <tr><td>Insertion Sort</td><td class="good">O(n)</td><td class="bad">O(n²)</td><td class="bad">O(n²)</td><td class="good">O(1)</td><td>✅ Yes</td><td>✅ Yes</td></tr>
+          <tr><td>Merge Sort</td><td class="ok">O(n log n)</td><td class="ok">O(n log n)</td><td class="ok">O(n log n)</td><td class="ok">O(n)</td><td>✅ Yes</td><td>❌ No</td></tr>
+          <tr><td>Quick Sort</td><td class="ok">O(n log n)</td><td class="ok">O(n log n)</td><td class="bad">O(n²)</td><td class="good">O(log n)</td><td>❌ No</td><td>✅ Yes</td></tr>
+          <tr><td>Heap Sort</td><td class="ok">O(n log n)</td><td class="ok">O(n log n)</td><td class="ok">O(n log n)</td><td class="good">O(1)</td><td>❌ No</td><td>✅ Yes</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p>Minor Project Report — Sorting Visualizer &nbsp;|&nbsp; Ayush Prajapati (23BCON1729) &nbsp;|&nbsp; CSE Department, JECRC University, Jaipur &nbsp;|&nbsp; Session 2025–26</p>
+  <p style="margin-top:4px; opacity:0.6; font-size:11px;">Guide: Mr. Vibhav Dadhich, Teaching Assistant</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
